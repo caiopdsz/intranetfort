@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supermercado Fort - Intranet Interna</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #e63946;
+            --secondary: #ffffff;
+            --accent: #ffd166;
+            --light: #f8f9fa;
+            --dark: #2d2d2d;
+            --gray: #666666;
+            --light-gray: #f0f0f0;
+            --border-radius: 8px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #c1121f 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            background-color: #ffd166; /* Cor amarela do contorno */
+            border-radius: 8px;
+            box-shadow: 0 0 0 2px #ffd166, 0 0 10px rgba(255, 209, 102, 0.3);
+        }
+        
+        .logo-img img {
+            height: 60px;
+            width: auto;
+            border-radius: 4px;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info i {
+            font-size: 1.2rem;
+        }
+
+        .date-display {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+        }
+
+        /* Main Content */
+        main {
+            display: flex;
+            min-height: calc(100vh - 180px);
+            margin-top: 20px;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-right: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 90px;
+        }
+
+        .sidebar nav ul {
+            list-style: none;
+        }
+
+        .sidebar nav li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            gap: 10px;
+        }
+
+        .sidebar nav a:hover, .sidebar nav a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .sidebar nav a i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .content-header h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .content-header .print-btn {
+            background-color: var(--accent);
+            color: var(--dark);
+            border: none;
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .content-header .print-btn:hover {
+            background-color: #ffc145;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Organograma Section */
+        .org-chart-container {
+            padding: 20px 0;
+            overflow-x: auto;
+        }
+
+        .org-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            min-width: 800px;
+        }
+
+        .org-level {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .org-level.first {
+            margin-bottom: 80px;
+        }
+
+        .org-level.middle {
+            margin-bottom: 80px;
+        }
+
+        .org-node {
+            background-color: white;
+            border: 2px solid var(--primary);
+            border-radius: var(--border-radius);
+            padding: 15px 20px;
+            width: 220px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .org-node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.15);
+        }
+
+        .org-node.ceo {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .org-node.director {
+            background-color: #fff0f0;
+            border-color: #ff9999;
+            margin: 0 40px;
+        }
+
+        .org-node.department {
+            background-color: #f0f8ff;
+            border-color: #99ccff;
+            margin: 0 15px;
+        }
+
+        .org-node h4 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .org-node p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+
+        .org-node.ceo p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Linhas de conexão do organograma */
+        .connector {
+            position: absolute;
+            background-color: var(--primary);
+        }
+
+        .vertical-connector {
+            width: 2px;
+            height: 40px;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .horizontal-connector {
+            height: 2px;
+            width: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Processos Administrativos */
+        .process-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--light-gray);
+            padding-bottom: 15px;
+        }
+
+        .process-tab {
+            padding: 12px 25px;
+            background-color: var(--light-gray);
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .process-tab:hover {
+            background-color: #ffe0e0;
+            transform: translateY(-2px);
+        }
+
+        .process-tab.active {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 8px rgba(230, 57, 70, 0.2);
+        }
+
+        .process-content {
+            display: none;
+        }
+
+        .process-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .department-header {
+            background: linear-gradient(135deg, #ffe0e0 0%, #ffebeb 100%);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .department-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .department-info h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        .department-info p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Exemplos dos Setores com Explicações */
+        .examples-section {
+            margin-top: 40px;
+        }
+
+        .examples-section h3 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .examples-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .example-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .example-card h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .example-card p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .explanation-box {
+            background-color: #fff9f0;
+            border-left: 3px solid var(--accent);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-top: 15px;
+        }
+
+        .explanation-box h5 {
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .explanation-box p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        /* Documentos Section */
+        .documents-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--light-gray);
+        }
+
+        .documents-section h3 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .documents-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .document-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+        }
+
+        .document-item:hover {
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .document-image {
+            width: 100%;
+            height: 300px;
+            background-color: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid #eee;
+        }
+
+        .document-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 15px;
+        }
+
+        .document-explanation {
+            padding: 25px;
+            background-color: #fafafa;
+        }
+
+        .document-explanation h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .document-explanation p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .document-code {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Manual de Conduta */
+        .ethics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .ethics-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .ethics-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .ethics-card h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+
+        .ethics-card ul {
+            padding-left: 20px;
+        }
+
+        .ethics-card li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        /* Home Section */
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, #c1121f 100%);
+            color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+        }
+
+        .welcome-banner h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .news-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .news-card .date {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 25px 0;
+            margin-top: 30px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .footer-logo p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .footer-info {
+            text-align: right;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            main {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 20px;
+                position: static;
+            }
+            
+            .org-chart {
+                min-width: auto;
+            }
+            
+            .org-level {
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 40px;
+            }
+            
+            .org-node {
+                margin: 0 0 40px 0 !important;
+                width: 80%;
+            }
+            
+            .org-node.director, .org-node.department {
+                margin: 0 0 20px 0 !important;
+            }
+            
+            .connector {
+                display: none;
+            }
+            
+            .examples-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .ethics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .footer-info {
+                text-align: center;
+            }
+            
+            .process-nav {
+                flex-direction: column;
+            }
+            
+            .department-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .document-image {
+                height: 250px;
+            }
+            
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-img">
+                    <img src="https://www.luxcar.com.br/wp-content/uploads/2022/07/FORT-ATACADISTA.png" alt="Supermercado Fort">
+                </div>
+                <div class="logo-text">
+                    <h1>Supermercado Fort</h1>
+                    <p>Intranet Corporativa</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <div class="date-display">
+                    <i class="far fa-calendar-alt"></i>
+                    <span id="current-date">Carregando data...</span>
+                </div>
+                <div class="user-welcome">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Olá, <strong>Funcionário</strong></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <main>
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar">
+                <nav>
+                    <ul>
+                        <li><a href="#home" class="nav-link active" data-section="home">
+                            <i class="fas fa-home"></i> Página Inicial
+                        </a></li>
+                        <li><a href="#organograma" class="nav-link" data-section="organograma">
+                            <i class="fas fa-sitemap"></i> Organograma
+                        </a></li>
+                        <li><a href="#processos" class="nav-link" data-section="processos">
+                            <i class="fas fa-file-alt"></i> Processos Administrativos
+                        </a></li>
+                        <li><a href="#etica" class="nav-link" data-section="etica">
+                            <i class="fas fa-handshake"></i> Manual de Conduta
+                        </a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Content Area -->
+            <div class="content">
+                <!-- Home Section -->
+                <section id="home-section" class="section active">
+                    <div class="content-header">
+                        <h2>Página Inicial</h2>
+                        <button class="print-btn" onclick="window.print()">
+                            <i class="fas fa-print"></i> Imprimir
+                        </button>
+                    </div>
+                    
+                    <div class="welcome-banner">
+                        <h3>Bem-vindo à Intranet do Supermercado Fort!</h3>
+                        <p>Aqui você encontra informações e documentos importantes para o seu dia a dia de trabalho.</p>
+                    </div>
+                    
+                    <h3>Últimas Notícias</h3>
+                    <div class="news-grid">
+                        <div class="news-card">
+                            <h4>Novo Sistema de Ponto</h4>
+                            <div class="date"><i class="far fa-calendar"></i> 15 de março de 2024</div>
+                            <p>A partir de 01/04, novo sistema de ponto eletrônico. Todos receberão treinamento.</p>
+                        </div>
+                        <div class="news-card">
+                            <h4>Campanha de Vacinação</h4>
+                            <div class="date"><i class="far fa-calendar"></i> 10 de março de 2024</div>
+                            <p>Vacinação contra gripe disponível para todos os colaboradores no dia 25/03.</p>
+                        </div>
+                        <div class="news-card">
+                            <h4>Resultados Positivos</h4>
+                            <div class="date"><i class="far fa-calendar"></i> 05 de março de 2024</div>
+                            <p>Crescimento de 12% nas vendas no primeiro trimestre de 2024. Parabéns a todos!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Organograma Section - ALINHADO -->
+                <section id="organograma-section" class="section">
+                    <div class="content-header">
+                        <h2>Organograma</h2>
+                        <button class="print-btn" onclick="window.print()">
+                            <i class="fas fa-print"></i> Imprimir
+                        </button>
+                    </div>
+                    
+                    <p>Estrutura organizacional do Supermercado Fort</p>
+                    
+                    <div class="org-chart-container">
+                        <div class="org-chart">
+                            <!-- Nível 1: Diretoria Geral -->
+                            <div class="org-level first">
+                                <div class="org-node ceo">
+                                    <h4>Diretoria Geral</h4>
+                                    <p>Carlos Silva</p>
+                                    <p>Diretor Geral</p>
+                                    <div class="connector vertical-connector"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Nível 2: Diretorias -->
+                            <div class="org-level middle">
+                                <div class="connector horizontal-connector" style="width: 500px;"></div>
+                                <div class="org-node director">
+                                    <h4>Diretoria Administrativa-Financeira</h4>
+                                    <p>Mariana Costa</p>
+                                    <p>Diretora</p>
+                                    <div class="connector vertical-connector"></div>
+                                </div>
+                                <div class="org-node director">
+                                    <h4>Diretoria Comercial</h4>
+                                    <p>Roberto Almeida</p>
+                                    <p>Diretor</p>
+                                    <div class="connector vertical-connector"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Nível 3: Departamentos -->
+                            <div class="org-level">
+                                <div class="org-node department">
+                                    <h4>Departamento Financeiro</h4>
+                                    <p>Ana Paula</p>
+                                    <p>Gerente Financeira</p>
+                                </div>
+                                <div class="org-node department">
+                                    <h4>Departamento de RH</h4>
+                                    <p>José Carlos</p>
+                                    <p>Gerente de RH</p>
+                                </div>
+                                <div class="org-node department">
+                                    <h4>Departamento de Compras</h4>
+                                    <p>Patrícia Oliveira</p>
+                                    <p>Gerente de Compras</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Processos Administrativos Section -->
+                <section id="processos-section" class="section">
+                    <div class="content-header">
+                        <h2>Processos Administrativos</h2>
+                        <button class="print-btn" onclick="window.print()">
+                            <i class="fas fa-print"></i> Imprimir
+                        </button>
+                    </div>
+                    
+                    <p>Processos e procedimentos administrativos dos departamentos.</p>
+                    
+                    <!-- Navegação interna dos processos -->
+                    <div class="process-nav">
+                        <button class="process-tab active" data-process="rh">
+                            <i class="fas fa-users"></i> Recursos Humanos
+                        </button>
+                        <button class="process-tab" data-process="financeiro">
+                            <i class="fas fa-chart-line"></i> Financeiro
+                        </button>
+                    </div>
+                    
+                    <!-- Conteúdo do Departamento de RH -->
+                    <div id="process-rh" class="process-content active">
+                        <div class="department-header">
+                            <div class="department-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="department-info">
+                                <h3>Recursos Humanos</h3>
+                                <p>Responsável pela gestão de pessoas, recrutamento, treinamento e benefícios dos colaboradores.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="examples-section">
+                            <h3>O que o RH faz? - Exemplos Práticos</h3>
+                            <div class="examples-container">
+                                <div class="example-card">
+                                    <h4><i class="fas fa-user-plus"></i> Contratação</h4>
+                                    <p>Processo completo desde a abertura da vaga até a integração do novo colaborador.</p>
+                                    
+                                    <div class="explanation-box">
+                                        <h5><i class="fas fa-info-circle"></i> Como funciona:</h5>
+                                        <p>Quando uma vaga é aberta, o RH divulga, recebe currículos, faz entrevistas e cuida de toda a documentação legal para a contratação. Após a seleção, prepara o contrato e programa o treinamento inicial.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="example-card">
+                                    <h4><i class="fas fa-calendar-check"></i> Controle de Ponto</h4>
+                                    <p>Administração da jornada de trabalho e cálculo de horas extras.</p>
+                                    
+                                    <div class="explanation-box">
+                                        <h5><i class="fas fa-info-circle"></i> Como funciona:</h5>
+                                        <p>O RH monitora os registros diários de entrada e saída, verifica atrasos, horas extras e faltas. No final do mês, consolida essas informações para calcular o salário corretamente, incluindo descontos e adicionais.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="example-card">
+                                    <h4><i class="fas fa-hand-holding-usd"></i> Folha de Pagamento</h4>
+                                    <p>Preparação e processamento dos pagamentos mensais.</p>
+                                    
+                                    <div class="explanation-box">
+                                        <h5><i class="fas fa-info-circle"></i> Como funciona:</h5>
+                                        <p>Com base nos registros de ponto e informações de cada colaborador, o RH calcula salários, descontos (INSS, IRRF), adiciona benefícios (vale transporte, alimentação) e emite os holerites. Também cuida do envio das informações para o banco.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="documents-section">
+                            <h3>Documentos do RH</h3>
+                            <div class="documents-container">
+                                <div class="document-item">
+                                    <div class="document-image">
+                                        <!-- Imagem do Formulário de Admissão -->
+                                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Crect width='600' height='300' fill='%23ffffff'/%3E%3Crect x='30' y='20' width='540' height='260' fill='%23fafafa' stroke='%23e63946' stroke-width='2'/%3E%3Ctext x='300' y='60' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%23e63946'%3ESUPERMERCADO FORT%3C/text%3E%3Ctext x='300' y='95' font-family='Arial' font-size='22' text-anchor='middle' fill='%23e63946'%3EFORMULÁRIO DE ADMISSÃO%3C/text%3E%3Crect x='50' y='120' width='500' height='35' fill='%23f0f0f0'/%3E%3Ctext x='70' y='145' font-family='Arial' font-size='16' fill='%232d2d2d'%3ENome Completo: _____%3C/text%3E%3Crect x='50' y='165' width='500' height='35' fill='%23ffffff'/%3E%3Ctext x='70' y='190' font-family='Arial' font-size='16' fill='%232d2d2d'%3ECargo: _____%3C/text%3E%3Crect x='50' y='210' width='500' height='35' fill='%23f0f0f0'/%3E%3Ctext x='70' y='235' font-family='Arial' font-size='16' fill='%232d2d2d'%3EData de Admissão: __/__/____%3C/text%3E%3Ctext x='300' y='275' font-family='Arial' font-size='14' text-anchor='middle' fill='%23666666'%3EDOC-RH-ADM-001 | Versão 3.0%3C/text%3E%3C/svg%3E" alt="Formulário de Admissão">
+                                    </div>
+                                    <div class="document-explanation">
+                                        <h4>Formulário de Admissão</h4>
+                                        <p>Documento utilizado para registrar a entrada de novos colaboradores na empresa. Deve ser preenchido durante o processo de integração.</p>
+                                        <div class="document-code">DOC-RH-ADM-001</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="document-item">
+                                    <div class="document-image">
+                                        <!-- Imagem do Registro de Ponto -->
+                                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Crect width='600' height='300' fill='%23ffffff'/%3E%3Crect x='30' y='20' width='540' height='260' fill='%23fafafa' stroke='%23e63946' stroke-width='2'/%3E%3Ctext x='300' y='60' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%23e63946'%3ESUPERMERCADO FORT%3C/text%3E%3Ctext x='300' y='95' font-family='Arial' font-size='22' text-anchor='middle' fill='%23e63946'%3EREGISTRO DE PONTO MENSAL%3C/text%3E%3Crect x='50' y='120' width='500' height='25' fill='%23f0f0f0'/%3E%3Ctext x='70' y='138' font-family='Arial' font-size='14' fill='%232d2d2d'%3EColaborador: ___________________%3C/text%3E%3Crect x='50' y='155' width='500' height='25' fill='%23ffffff'/%3E%3Ctext x='70' y='173' font-family='Arial' font-size='14' fill='%232d2d2d'%3EMês/Ano: Março/2024%3C/text%3E%3Crect x='50' y='190' width='500' height='100' fill='%23ffffff' stroke='%23666666' stroke-width='1'/%3E%3Crect x='50' y='190' width='500' height='30' fill='%23e63946'/%3E%3Ctext x='100' y='212' font-family='Arial' font-size='12' fill='%23ffffff'%3EDATA%3C/text%3E%3Ctext x='250' y='212' font-family='Arial' font-size='12' fill='%23ffffff'%3EENTRADA%3C/text%3E%3Ctext x='400' y='212' font-family='Arial' font-size='12' fill='%23ffffff'%3ESAÍDA%3C/text%3E%3Crect x='50' y='220' width='500' height='25' fill='%23f8f8f8'/%3E%3Ctext x='100' y='238' font-family='Arial' font-size='12' fill='%232d2d2d'%3E01/03/2024%3C/text%3E%3Ctext x='250' y='238' font-family='Arial' font-size='12' fill='%232d2d2d'%3E08:00%3C/text%3E%3Ctext x='400' y='238' font-family='Arial' font-size='12' fill='%232d2d2d'%3E17:00%3C/text%3E%3Crect x='50' y='245' width='500' height='25' fill='%23ffffff'/%3E%3Ctext x='100' y='263' font-family='Arial' font-size='12' fill='%232d2d2d'%3E02/03/2024%3C/text%3E%3Ctext x='250' y='263' font-family='Arial' font-size='12' fill='%232d2d2d'%3E08:15%3C/text%3E%3Ctext x='400' y='263' font-family='Arial' font-size='12' fill='%232d2d2d'%3E17:30%3C/text%3E%3C/svg%3E" alt="Registro de Ponto Mensal">
+                                    </div>
+                                    <div class="document-explanation">
+                                        <h4>Registro de Ponto Mensal</h4>
+                                        <p>Controle mensal da jornada de trabalho dos colaboradores. Deve ser preenchido diariamente e consolidado ao final do mês.</p>
+                                        <div class="document-code">DOC-RH-PONTO-002</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Conteúdo do Departamento Financeiro -->
+                    <div id="process-financeiro" class="process-content">
+                        <div class="department-header">
+                            <div class="department-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="department-info">
+                                <h3>Departamento Financeiro</h3>
+                                <p>Responsável pela gestão financeira da empresa, incluindo controle de fluxo de caixa, contas a pagar e receber.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="examples-section">
+                            <h3>O que o Financeiro faz? - Exemplos Práticos</h3>
+                            <div class="examples-container">
+                                <div class="example-card">
+                                    <h4><i class="fas fa-calculator"></i> Contas a Pagar</h4>
+                                    <p>Controle e pagamento de todas as despesas da empresa.</p>
+                                    
+                                    <div class="explanation-box">
+                                        <h5><i class="fas fa-info-circle"></i> Como funciona:</h5>
+                                        <p>O financeiro recebe as faturas de fornecedores (água, luz, produtos), verifica se os produtos/serviços foram recebidos, confirma valores e prazos, agenda os pagamentos e emite as ordens de pagamento. Também negocia prazos com fornecedores quando necessário.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="example-card">
+                                    <h4><i class="fas fa-money-check-alt"></i> Contas a Receber</h4>
+                                    <p>Administração do recebimento de valores de clientes.</p>
+                                    
+                                    <div class="explanation-box">
+                                        <h5><i class="fas fa-info-circle"></i> Como funciona:</h5>
+                                        <p>Controla todas as vendas realizadas, emite notas fiscais, acompanha os vencimentos dos recebimentos e cobra clientes em atraso. Também faz conciliação bancária para confirmar que os valores realmente entraram na conta da empresa.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="example-card">
+                                    <h4><i class="fas fa-chart-bar"></i> Relatórios Financeiros</h4>
+                                    <p>Análise da saúde financeira da empresa.</p>
+                                    
+                                    <div class="explanation-box">
+                                        <h5><i class="fas fa-info-circle"></i> Como funciona:</h5>
+                                        <p>Coleta dados de todas as movimentações financeiras, organiza em planilhas ou sistemas especializados, calcula indicadores como lucro, margem, fluxo de caixa e prepara relatórios que mostram se a empresa está tendo lucro ou prejuízo, ajudando a diretoria a tomar decisões.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="documents-section">
+                            <h3>Documentos do Financeiro</h3>
+                            <div class="documents-container">
+                                <div class="document-item">
+                                    <div class="document-image">
+                                        <!-- Imagem do Relatório Financeiro Mensal -->
+                                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Crect width='600' height='300' fill='%23ffffff'/%3E%3Crect x='30' y='20' width='540' height='260' fill='%23fafafa' stroke='%23e63946' stroke-width='2'/%3E%3Ctext x='300' y='55' font-family='Arial' font-size='26' font-weight='bold' text-anchor='middle' fill='%23e63946'%3ERELATÓRIO FINANCEIRO MENSAL%3C/text%3E%3Ctext x='300' y='85' font-family='Arial' font-size='18' text-anchor='middle' fill='%23e63946'%3EMarço 2024 - Supermercado Fort%3C/text%3E%3Crect x='50' y='110' width='500' height='140' fill='%23ffffff' stroke='%23666666' stroke-width='1'/%3E%3Crect x='50' y='110' width='500' height='30' fill='%23e63946'/%3E%3Ctext x='80' y='132' font-family='Arial' font-size='14' fill='%23ffffff'%3EDESCRIÇÃO%3C/text%3E%3Ctext x='400' y='132' font-family='Arial' font-size='14' fill='%23ffffff'%3EVALOR (R$)%3C/text%3E%3Crect x='50' y='140' width='500' height='25' fill='%23f8f8f8'/%3E%3Ctext x='80' y='158' font-family='Arial' font-size='13' fill='%232d2d2d'%3EReceita Total%3C/text%3E%3Ctext x='400' y='158' font-family='Arial' font-size='13' fill='%232d2d2d'%3E1.250.000,00%3C/text%3E%3Crect x='50' y='165' width='500' height='25' fill='%23ffffff'/%3E%3Ctext x='80' y='183' font-family='Arial' font-size='13' fill='%232d2d2d'%3ECustos Operacionais%3C/text%3E%3Ctext x='400' y='183' font-family='Arial' font-size='13' fill='%232d2d2d'%3E850.000,00%3C/text%3E%3Crect x='50' y='190' width='500' height='25' fill='%23f8f8f8'/%3E%3Ctext x='80' y='208' font-family='Arial' font-size='13' fill='%232d2d2d'%3ELucro Bruto%3C/text%3E%3Ctext x='400' y='208' font-family='Arial' font-size='13' fill='%232d2d2d'%3E400.000,00%3C/text%3E%3Crect x='50' y='215' width='500' height='25' fill='%23ffffff'/%3E%3Ctext x='80' y='233' font-family='Arial' font-size='13' fill='%232d2d2d'%3ELucro Líquido%3C/text%3E%3Ctext x='400' y='233' font-family='Arial' font-size='13' fill='%232d2d2d'%3E220.000,00%3C/text%3E%3C/svg%3E" alt="Relatório Financeiro Mensal">
+                                    </div>
+                                    <div class="document-explanation">
+                                        <h4>Relatório Financeiro Mensal</h4>
+                                        <p>Consolidação mensal das informações financeiras da empresa. Inclui receitas, despesas e resultado do período.</p>
+                                        <div class="document-code">DOC-FIN-REL-001</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="document-item">
+                                    <div class="document-image">
+                                        <!-- Imagem do Controle de Fluxo de Caixa -->
+                                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Crect width='600' height='300' fill='%23ffffff'/%3E%3Crect x='30' y='20' width='540' height='260' fill='%23fafafa' stroke='%23e63946' stroke-width='2'/%3E%3Ctext x='300' y='55' font-family='Arial' font-size='26' font-weight='bold' text-anchor='middle' fill='%23e63946'%3EFLUXO DE CAIXA DIÁRIO%3C/text%3E%3Ctext x='300' y='85' font-family='Arial' font-size='18' text-anchor='middle' fill='%23e63946'%3ESupermercado Fort - 15/03/2024%3C/text%3E%3Crect x='50' y='110' width='500' height='150' fill='%23ffffff' stroke='%23666666' stroke-width='1'/%3E%3Crect x='50' y='110' width='500' height='35' fill='%23e63946'/%3E%3Ctext x='80' y='134' font-family='Arial' font-size='14' fill='%23ffffff'%3EOPERACIONAL%3C/text%3E%3Ctext x='350' y='134' font-family='Arial' font-size='14' fill='%23ffffff'%3EVALOR (R$)%3C/text%3E%3Crect x='50' y='145' width='500' height='30' fill='%23fff5f5'/%3E%3Ctext x='80' y='166' font-family='Arial' font-size='13' fill='%232d2d2d'%3ESaldo Anterior%3C/text%3E%3Ctext x='350' y='166' font-family='Arial' font-size='13' fill='%232d2d2d'%3E45.250,00%3C/text%3E%3Crect x='50' y='175' width='500' height='30' fill='%23ffffff'/%3E%3Ctext x='80' y='196' font-family='Arial' font-size='13' fill='%232d2d2d'%3EEntradas (Vendas)%3C/text%3E%3Ctext x='350' y='196' font-family='Arial' font-size='13' fill='%232d2d2d'%3E+ 28.500,00%3C/text%3E%3Crect x='50' y='205' width='500' height='30' fill='%23fff5f5'/%3E%3Ctext x='80' y='226' font-family='Arial' font-size='13' fill='%232d2d2d'%3ESaídas (Despesas)%3C/text%3E%3Ctext x='350' y='226' font-family='Arial' font-size='13' fill='%232d2d2d'%3E- 15.750,00%3C/text%3E%3Crect x='50' y='235' width='500' height='25' fill='%23ffd166'/%3E%3Ctext x='80' y='253' font-family='Arial' font-size='13' font-weight='bold' fill='%232d2d2d'%3ESALDO DO DIA%3C/text%3E%3Ctext x='350' y='253' font-family='Arial' font-size='13' font-weight='bold' fill='%232d2d2d'%3E58.000,00%3C/text%3E%3C/svg%3E" alt="Fluxo de Caixa Diário">
+                                    </div>
+                                    <div class="document-explanation">
+                                        <h4>Fluxo de Caixa Diário</h4>
+                                        <p>Controle diário das entradas e saídas financeiras da empresa. Essencial para gestão de liquidez e planejamento.</p>
+                                        <div class="document-code">DOC-FIN-FLUXO-003</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Manual de Conduta Section -->
+                <section id="etica-section" class="section">
+                    <div class="content-header">
+                        <h2>Manual de Conduta e Ética</h2>
+                        <button class="print-btn" onclick="window.print()">
+                            <i class="fas fa-print"></i> Imprimir
+                        </button>
+                    </div>
+                    
+                    <p>Diretrizes de conduta profissional para todos os colaboradores do Supermercado Fort.</p>
+                    
+                    <div class="ethics-grid">
+                        <div class="ethics-card">
+                            <h4><i class="fas fa-user-check"></i> Compromisso com a Empresa</h4>
+                            <ul>
+                                <li>Agir em prol dos interesses legítimos da empresa</li>
+                                <li>Zelar pelos recursos e patrimônio da organização</li>
+                                <li>Evitar conflitos de interesse</li>
+                                <li>Manter confidencialidade de informações</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="ethics-card">
+                            <h4><i class="fas fa-users"></i> Relacionamento Interpessoal</h4>
+                            <ul>
+                                <li>Tratar colegas com respeito e educação</li>
+                                <li>Manter ambiente livre de assédio</li>
+                                <li>Praticar trabalho em equipe</li>
+                                <li>Comunicar-se de forma clara e objetiva</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="ethics-card">
+                            <h4><i class="fas fa-balance-scale"></i> Integridade e Transparência</h4>
+                            <ul>
+                                <li>Agir com honestidade em todas as situações</li>
+                                <li>Rejeitar qualquer forma de corrupção</li>
+                                <li>Cumprir leis e regulamentos</li>
+                                <li>Reportar irregularidades</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px; padding: 20px; background-color: #fff0f0; border-radius: var(--border-radius);">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">Canal de Ética</h4>
+                        <p>Para reportar qualquer violação a este código de conduta, utilize nosso canal de ética:</p>
+                        <p><strong>Telefone:</strong> 0800-123-4567</p>
+                        <p><strong>E-mail:</strong> etica@supermercado-fort.com.br</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-logo">
+                <h3>Supermercado Fort</h3>
+                <p>Intranet Corporativa © 2024</p>
+            </div>
+            <div class="footer-info">
+                <p>suporte.intranet@supermercado-fort.com.br</p>
+                <p>(11) 3456-7890 | Ramal: 1234</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Atualizar data atual
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            const formattedDate = now.toLocaleDateString('pt-BR', options);
+            document.getElementById('current-date').textContent = formattedDate;
+        }
+        
+        // Navegação entre seções principais
+        document.addEventListener('DOMContentLoaded', function() {
+            // Atualizar data
+            updateCurrentDate();
+            
+            // Configurar navegação principal
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remover classe active de todos os links e seções
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    sections.forEach(s => s.classList.remove('active'));
+                    
+                    // Adicionar classe active ao link clicado
+                    this.classList.add('active');
+                    
+                    // Mostrar a seção correspondente
+                    const sectionId = this.getAttribute('data-section');
+                    document.getElementById(`${sectionId}-section`).classList.add('active');
+                });
+            });
+            
+            // Configurar navegação interna dos processos administrativos
+            const processTabs = document.querySelectorAll('.process-tab');
+            const processContents = document.querySelectorAll('.process-content');
+            
+            processTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remover classe active de todas as tabs e conteúdos
+                    processTabs.forEach(t => t.classList.remove('active'));
+                    processContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Adicionar classe active à tab clicada
+                    this.classList.add('active');
+                    
+                    // Mostrar o conteúdo correspondente
+                    const processId = this.getAttribute('data-process');
+                    document.getElementById(`process-${processId}`).classList.add('active');
+                });
+            });
+        });
+        
+        // Função para impressão otimizada
+        window.addEventListener('beforeprint', function() {
+            // Esconder elementos não necessários para impressão
+            document.querySelector('header').style.display = 'none';
+            document.querySelector('.sidebar').style.display = 'none';
+            document.querySelector('footer').style.display = 'none';
+            document.querySelector('.print-btn').style.display = 'none';
+            document.querySelector('.process-nav').style.display = 'none';
+        });
+        
+        window.addEventListener('afterprint', function() {
+            // Restaurar elementos após impressão
+            document.querySelector('header').style.display = 'block';
+            document.querySelector('.sidebar').style.display = 'block';
+            document.querySelector('footer').style.display = 'block';
+            document.querySelector('.print-btn').style.display = 'flex';
+            document.querySelector('.process-nav').style.display = 'flex';
+        });
+    </script>
+</body>
+</html>
